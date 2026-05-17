@@ -1,0 +1,83 @@
+<div class="container">
+
+  <!-- Article Title -->
+  <h1><%= article.title %></h1>
+
+  <!-- Image -->
+  <% if(article.image) { %>
+    <img src="/uploads/<%= article.image %>" width="400">
+  <% } %>
+
+  <!-- Category -->
+  <p>
+    Category:
+    <%= article.category ? article.category.name : 'No Category' %>
+  </p>
+
+  <!-- Content -->
+  <p>
+    <%= article.content %>
+  </p>
+
+  <hr>
+
+  <!-- Related Articles -->
+  <h2>Related Articles</h2>
+
+  <% if(relatedArticles && relatedArticles.length > 0) { %>
+
+    <% relatedArticles.forEach(item => { %>
+      <div style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+        <a href="/article/<%= item._id %>">
+          <%= item.title %>
+        </a>
+      </div>
+    <% }) %>
+
+  <% } else { %>
+
+    <p>No related articles</p>
+
+  <% } %>
+
+  <hr>
+
+  <!-- Comments -->
+  <h2>Comments</h2>
+
+  <% if(comments && comments.length > 0) { %>
+
+    <% comments.forEach(comment => { %>
+      <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <strong><%= comment.name %></strong>
+        <p><%= comment.content %></p>
+      </div>
+    <% }) %>
+
+  <% } else { %>
+
+    <p>No comments yet</p>
+
+  <% } %>
+
+  <hr>
+
+  <!-- Add Comment Form -->
+  <h2>Add Comment</h2>
+
+  <form action="/add-comment/<%= article._id %>" method="POST">
+
+    <input type="text" name="name" placeholder="Your Name" required>
+    <br><br>
+
+    <input type="email" name="email" placeholder="Your Email" required>
+    <br><br>
+
+    <textarea name="content" placeholder="Write your comment" required></textarea>
+    <br><br>
+
+    <button type="submit">Post Comment</button>
+
+  </form>
+
+</div>

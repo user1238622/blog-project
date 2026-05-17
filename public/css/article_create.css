@@ -1,0 +1,87 @@
+
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* ADMIN CONTENT WRAPPER */
+#admin-content {
+  padding: 30px 0;
+}
+
+/* MAIN HEADING */
+.admin-heading {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+
+/* FORM BOX */
+.form-container {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* FORM HEADER */
+.form-header {
+  background: #1e3a8a;
+  color: white;
+  padding: 15px;
+}
+
+/* FORM BODY */
+.form-body {
+  padding: 20px;
+}
+
+/* FORM GROUP */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* INPUTS */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+}
+
+/* FOCUS EFFECT */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #2563eb;
+}
+
+/* SUBMIT BUTTON */
+.submit-btn {
+  background: #1e3a8a;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+  font-size: 16px;
+}
+
+.submit-btn:hover {
+  background: #2563eb;
+}

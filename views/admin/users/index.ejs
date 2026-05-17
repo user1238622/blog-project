@@ -1,0 +1,95 @@
+<div id="admin-content">
+
+    <div class="container">
+
+        <div class="top-section">
+
+            <h1 class="admin-heading">
+                <i class="fa fa-users"></i> All Users
+            </h1>
+
+            <a class="add-new" href="/admin/add-user">
+                Add User
+            </a>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="content-table">
+
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Full Name</th>
+                        <th>User Name</th>
+                        <th>Role</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if(u.length > 0) { %>
+
+                        <% u.forEach((user, index) => { %>
+                            <tr>
+                                <td><%= index + 1 %></td>
+
+                                <td><%= user.fullname %></td>
+
+                                <td><%= user.username %></td>
+
+                                <td><%= user.role %></td>
+
+                                <td class="edit">
+                                    <a href="/admin/update-user/<%= user._id %>">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                </td>
+
+                                <td class="delete">
+                                   <a href="/admin/delete-user/<%= user._id %>">
+                                      <i class="fa fa-trash"></i>
+
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <tr>
+                            <td colspan="6">No Users Found</td>
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="pagination">
+
+            <a class="page-link disabled" href="#">
+                Previous
+            </a>
+
+            <a class="page-link" href="#">1</a>
+
+            <a class="page-link active" href="#">2</a>
+
+            <a class="page-link" href="#">3</a>
+
+            <a class="page-link" href="#">
+                Next
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

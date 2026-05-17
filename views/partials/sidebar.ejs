@@ -1,0 +1,65 @@
+<div id="sidebar">
+
+    <!-- Search Box -->
+    <div class="search-box-container">
+        <h4>Search</h4>
+
+        <form class="search-post" action="/search" method="GET">
+
+            <div class="input-group">
+                <input type="text" name="search" placeholder="Search .....">
+                <button type="submit">Search</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Recent Posts -->
+    <div class="recent-post-container">
+
+        <h4>Recent Posts</h4>
+
+        <% if(recentPosts && recentPosts.length > 0) { %>
+
+            <% recentPosts.forEach(post => { %>
+
+                <div class="recent-post">
+
+                    <a class="post-img" href="/article/<%= post._id %>">
+                        <% if(post.image) { %>
+                            <img src="/uploads/<%= post.image %>" alt="">
+                        <% } %>
+                    </a>
+
+                    <div class="post-content">
+
+                        <h5>
+                            <a href="/article/<%= post._id %>">
+                                <%= post.title %>
+                            </a>
+                        </h5>
+
+                        <span>
+                            <i class="fa fa-calendar"></i>
+                            <%= new Date(post.createdAt).toDateString() %>
+                        </span>
+
+                        <a class="read-more" href="/article/<%= post._id %>">
+                            Read More
+                        </a>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <p>No recent posts</p>
+
+        <% } %>
+
+    </div>
+
+</div>

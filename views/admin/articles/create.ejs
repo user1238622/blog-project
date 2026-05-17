@@ -1,0 +1,65 @@
+<div id="admin-content">
+  <div class="container">
+
+    <h1 class="admin-heading">
+      <i class="fa fa-plus-circle"></i> Add New Article
+    </h1>
+
+    <div class="form-container">
+
+      <div class="form-header">
+        <h2><i class="fa fa-file-text"></i> Add New Article</h2>
+      </div>
+
+      <div class="form-body">
+
+        <!-- FORM START -->
+        <form action="/admin/add-article" method="POST" enctype="multipart/form-data">
+
+          <!-- TITLE -->
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" name="title" required>
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-group">
+            <label>Description</label>
+            <textarea name="content" rows="5" required></textarea>
+          </div>
+
+          <!-- CATEGORY -->
+          <div class="form-group">
+            <label>Category</label>
+
+            <select name="category" required>
+              <option value="">Select Category</option>
+
+              <% categories.forEach(cat => { %>
+                <option value="<%= cat._id %>">
+                  <%= cat.name %>
+                </option>
+              <% }) %>
+
+            </select>
+          </div>
+
+        
+          <!-- IMAGE -->
+          <div class="form-group">
+            <label>Article Image</label>
+            <input type="file" name="image" required>
+          </div>
+
+          <!-- SUBMIT -->
+          <input type="submit" class="submit-btn" value="Save">
+
+        </form>
+        <!-- FORM END -->
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

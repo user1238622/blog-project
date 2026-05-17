@@ -1,0 +1,87 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Layout */
+body {
+  background: #f5f6fa;
+}
+
+.container {
+  width: 90%;
+  margin: 40px auto;
+}
+
+/* Heading */
+.admin-heading {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.admin-heading small {
+  font-size: 16px;
+  color: #777;
+}
+
+/* Row Layout */
+.row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Columns */
+.col {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* Dashboard Blocks */
+.admin-block {
+  padding: 25px;
+  border-radius: 10px;
+  color: #333;
+  text-align: center;
+  background: #e9ecef;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.admin-block:hover {
+  transform: translateY(-5px);
+}
+
+/* Icons */
+.admin-block i {
+  font-size: 40px;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+/* Specific Colors */
+.admin-block.articles {
+  background-color: #CFE2FF;
+}
+
+.admin-block.categories {
+  background-color: #F8D7DA;
+}
+
+.admin-block.users {
+  background-color: #D2F4EA;
+}
+
+/* Text */
+.admin-block h4 {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.admin-block h1 {
+  font-size: 32px;
+}

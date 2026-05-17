@@ -1,0 +1,74 @@
+<div id="admin-content">
+
+  <div class="container">
+
+    <div class="top-section">
+
+      <h1 class="admin-heading">
+        <i class="fa fa-gears"></i> All Categories
+      </h1>
+
+      <a class="add-new" href="/admin/add-category">
+        Add Category
+      </a>
+
+    </div>
+
+    <div class="table-container">
+
+      <table class="content-table">
+
+        <thead>
+          <tr>
+            <th>S.No.</th>
+            <th>Category Name</th>
+            <th>No. of Article</th>
+            <th>Edit</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if(categories.length > 0) { %>
+
+            <% categories.forEach((cat, index) => { %>
+              <tr>
+                <td class="id"><%= index + 1 %></td>
+
+                <td><%= cat.name %></td>
+
+                <td><%= cat.articleCount %></td>
+
+                <td class="edit">
+                  <a href="/admin/update-category/<%= cat._id %>">
+                    <i class="fa fa-edit"></i>
+                  </a>
+                </td>
+
+                <td class="delete">
+                     <a href="/admin/delete-category/<%= cat._id %>">
+                           <i class="fa fa-trash"></i>
+                 </a>
+                </td>
+
+              </tr>
+            <% }) %>
+
+          <% } else { %>
+
+            <tr>
+              <td colspan="5">No Categories Found</td>
+            </tr>
+
+          <% } %>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

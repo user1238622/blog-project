@@ -1,0 +1,104 @@
+<div id="admin-content">
+
+  <div class="container">
+
+    <h1 class="admin-heading">
+      <i class="fa fa-comments"></i> Comments Management
+    </h1>
+
+    <div class="table-container">
+
+      <table class="content-table">
+
+        <thead>
+          <tr>
+            <th>Article</th>
+            <th>Name</th>
+            <th>Comment</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if(comments && comments.length > 0) { %>
+
+            <% comments.forEach(comment => { %>
+              <tr>
+
+                <!-- Article -->
+                <td>
+                  <%= comment.article ? comment.article.title : 'No Article' %>
+                </td>
+
+                <!-- Name -->
+                <td>
+                  <%= comment.name %>
+                </td>
+
+                <!-- COMMENT (FIXED) -->
+                <td>
+                  <%= comment.content %>
+                </td>
+
+                <!-- Status -->
+                <td>
+                  <%= comment.status %>
+                </td>
+
+                <!-- Date -->
+                <td>
+                  <%= new Date(comment.createdAt).toDateString() %>
+                </td>
+
+                <!-- Actions -->
+                <td>
+
+                  <!-- Status Change -->
+                  <form action="/admin/update-comment-status/<%= comment._id %>" method="POST">
+                    <select name="status" onchange="this.form.submit()" class="status-select">
+
+                      <option value="pending" <%= comment.status === 'pending' ? 'selected' : '' %>>
+                        Pending
+                      </option>
+
+                      <option value="approved" <%= comment.status === 'approved' ? 'selected' : '' %>>
+                        Approved
+                      </option>
+
+                      <option value="rejected" <%= comment.status === 'rejected' ? 'selected' : '' %>>
+                        Rejected
+                      </option>
+
+                    </select>
+                  </form>
+
+                  <!-- Delete -->
+                  <a href="/admin/delete-comment/<%= comment._id %>" onclick="return confirm('Delete this comment?')">
+                    <i class="fa fa-trash"></i>
+                  </a>
+
+                </td>
+
+              </tr>
+            <% }) %>
+
+          <% } else { %>
+
+            <tr>
+              <td colspan="6">No Comments Found</td>
+            </tr>
+
+          <% } %>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

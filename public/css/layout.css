@@ -1,0 +1,182 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+#header {
+  background: #fff;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+#header img {
+  height: 60px;
+}
+
+/* =========================
+   MENU BAR
+========================= */
+#menu-bar {
+  background: #222;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px 0;
+}
+
+.menu li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.menu li a:hover {
+  color: #00bcd4;
+  background: rgba(255,255,255,0.1);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+#main-content {
+  padding: 40px 0;
+}
+
+.content-grid {
+  display: flex;
+  gap: 20px;
+}
+
+/* MAIN PAGE */
+.main-page {
+  flex: 3;
+}
+
+/* SIDEBAR */
+.sidebar {
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   FOOTER
+========================= */
+#footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+#footer a {
+  color: #00bcd4;
+  text-decoration: none;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .container {
+    width: 95%;
+  }
+
+  .content-grid {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    order: 2;
+  }
+
+  .main-page {
+    order: 1;
+  }
+
+  .articles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .articles {
+    grid-template-columns: 1fr;
+  }
+
+  #header img {
+    height: 50px;
+  }
+
+  .article-card {
+    padding: 15px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .menu {
+    padding: 10px 0;
+  }
+
+  .article-card h3 {
+    font-size: 16px;
+  }
+
+  .article-card p {
+    font-size: 13px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

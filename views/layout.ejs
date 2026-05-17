@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News Blog</title>
+
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/single.css">
+  <link rel="stylesheet" href="/css/search.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/partials_sidebare.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="container">
+
+      <div class="logo-wrapper">
+        <a href="/">
+          <img src="/images/news.jpg" alt="Logo" width="150">
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <nav id="menu-bar">
+    <div class="container">
+      <ul class="menu">
+
+        <li><a href="/">Home</a></li>
+        <li><a href="/contact">Contact</a></li>
+
+        <% if(categories && categories.length > 0) { %>
+          <% categories.forEach(category => { %>
+            <li>
+              <a href="/category/<%= category._id %>">
+                <%= category.name %>
+              </a>
+            </li>
+          <% }) %>
+        <% } %>
+
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <div class="container">
+      <div class="content-grid">
+
+        <div class="main-page">
+          <%- body %>
+        </div>
+
+        <aside class="sidebar">
+          <%- include('partials/sidebar') %>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <p>
+        © Copyright 2025 News |
+        Powered by <a href="#">Bisma Project</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
